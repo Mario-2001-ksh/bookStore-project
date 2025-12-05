@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+	<th:block th:insert="~{layout/nav :: nav}"></th:block>
+
+	<h1 class="text-success text-center">Error Page</h1>
+	<div class="col-md-6 offset-md-3">
+		<div class="alert alert-danger" role="alert" th:text="${errorMsg}">A simple danger
+			alert—check it out!</div>
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+
+	<th:block th:insert="~{layout/nav :: nav}"></th:block>
+	<div class="container">
+		<h1 class="text-center my-5">All Categories Page</h1>
+			<div class="d-flex justify-content-end">
+				<a href="/manager/categories/add" class="btn btn-sm btn-primary">New</a>
+			</div>
+		<table class="table table-bordered mt-2">
+			<thead>
+				<tr>
+					<th scope="col">NO</th>
+					<th scope="col">ID</th>
+					<th scope="col">NAME</th>
+					<th scope="col">ACTION</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="category : ${categories}">
+					<td>1</td>
+					<td th:text="${category.id}">1</td>
+					<td th:text="${category.name}">Advanture</td>
+					<td>
+						<a th:href="@{/manager/categories/edit/{id}(id=${category.id})}" class="btn btn-sm btn-warning">Edit</a> 
+						<a th:href="@{/manager/categories/drop/{id}(id=${category.id})}" class="btn btn-sm btn-danger">Delete</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>

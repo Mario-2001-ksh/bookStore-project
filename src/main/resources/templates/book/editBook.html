@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+
+	<th:block th:insert="~{layout/nav :: nav}"></th:block>
+	<div class="container">
+		<h1 class="text-center my-5">Edit Book Page</h1>
+		<div class="col-md-4 offset-md-4">
+			<form action="@{/books/edit/{id}(id=${book.id})}" method="post" enctype="multipart/form-data">
+				<div class="mb-3">
+					<label for="categoryId" class="form-label">Categories :</label> <select
+						class="form-select" aria-label="Default select example"
+						name="categoryId">
+						<option th:each="cate : ${category}" th:text="${cate.name}" th:value="${cate.id}">One</option>
+					</select>
+				</div>
+				<div class="mb-3">
+					<label for="title" class="form-label">Title : </label> <input
+						type="text" class="form-control" id="title" name="title" th:value="${book.title}">
+				</div>
+				<div class="mb-3">
+					<label for="author" class="form-label">Author :</label> <input
+						type="text" class="form-control" id="author" name="author" th:value="${book.author}">
+				</div>
+				<div class="mb-3">
+					<label for="publicationDate" class="form-label">PublishDate :</label> <input
+						type="date" class="form-control" id="publicationDate"
+						name="publicationDate" th:value="${book.publicationDate}">
+				</div>
+				<div class="mb-3">
+					<label for="description" class="form-label">Description :</label>
+					<textarea class="form-control" id="description" name="description"
+						rows="3">[[${book.description}]]</textarea>
+				</div>
+				<div class="mb-3">
+					<label for="price" class="form-label">Price :</label> <input
+						type="number" class="form-control" id="price" name="price" th:value="${book.price}">
+				</div>
+				<div class="mb-3">
+					<label for="stock" class="form-label">Stock :</label> <input
+						type="number" class="form-control" id="stock" name="stock" th:value="${book.stock}">
+				</div>
+				<div class="mb-3">
+					<label for="formFile" class="form-label">Cover Image : 
+						<span>[[${book.coverImageUrl}]]</span>
+						<img th:src="@{/images/{image}(image=${book.coverImageUrl})}" alt="" width="50" height="50">
+					</label> 
+					<input class="form-control" type="file" id="formFile" name="coverimage">
+				</div>
+				<div class="d-flex justify-content-end mt-3 mb-5">
+					<button type="reset" class="btn btn-secondary btn-sm me-2">
+						Cancel</button>
+					<button type="submit" class="btn btn-primary btn-sm">Update
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>

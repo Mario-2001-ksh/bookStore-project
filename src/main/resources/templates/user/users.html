@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+<th:block th:insert="~{layout/nav :: nav}"></th:block>
+	<div class="container">
+		<h1 class="text-center my-5">All User Page</h1>
+		<table class="table table-bordered mt-2">
+			<thead>
+				<tr>
+					<th scope="col">NO</th>
+					<th scope="col">ID</th>
+					<th scope="col">NAME</th>
+					<th scope="col">EMAIL</th>
+					<th scope="col">ACTION</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="user : ${users}">
+					<td>1</td>
+					<td th:text="${user.id}">1</td>
+					<td th:text="${user.username}">Admin</td>
+					<td th:text="${user.email}">admin@gmail.com</td>
+					<td>
+						<a th:href="@{/admin/users/edit/{id}(id=${user.id})}" class="btn btn-sm btn-warning">Edit</a>
+						<a href="#" class="btn btn-sm btn-success">Ban</a>
+						<a href="#" class="btn btn-sm btn-danger">Delete</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>

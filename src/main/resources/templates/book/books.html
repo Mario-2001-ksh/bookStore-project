@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+
+	<th:block th:insert="~{layout/nav :: nav}"></th:block>
+	<div class="container">
+		<h1 class="text-center my-5">Books Page</h1>
+		<div class="d-flex justify-content-end">
+			<a href="/books/add" class="btn btn-sm btn-primary">New Book</a>      
+			<div class="dropdown px-2">
+				<button class="btn btn-secondary dropdown-toggle btn-sm" type="button"
+					id="dropdownMenuButton1" data-bs-toggle="dropdown"
+					aria-expanded="false">Book Filter</button>
+				<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+					<li th:each="category : ${categories}">
+					<a class="dropdown-item" th:href="@{/books/bycate/{id}(id=${category.id})}" th:text="${category.name}">All</a></li>
+					<li><a class="dropdown-item" href="/books">All</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="row mt-2">
+			<div class="col-md-3 mb-3" th:each="book : ${books}">
+				<div class="card" style="width: 18rem;">
+					<img th:src="@{/images/{image}(image=${book.coverImageUrl})}"
+						class="card-img-top" alt="...">
+					<div class="card-body">
+						<h5 class="card-title" th:text="${book.title}">Card title</h5>
+						<h6 class="card-title">
+							Writer : <span class="text-danger" th:text="${book.author}">Mario</span>
+						</h6>
+						<p class="card-text" th:text="${book.description}">Some quick
+							example text to build on the card title and make up the bulk of
+							the card's content.</p>
+						<p>
+							Price : <span th:text="${book.price}">20000</span> kyats
+						</p>
+						<p>
+							Stock : <span class="text-secondary" th:Text="${book.stock}">300</span>
+						</p>
+					</div>
+					<div class="card-footer d-flex justify-content-end">
+						<a th:href="@{/books/edit/{id}(id = ${book.id})}"
+							class="btn btn-warning btn-sm me-2"><i
+							class="fa fa-pencil-square"></i></a> <a th:href="@{/books/drop/{id}(id=${book.id})}"
+							class="btn btn-danger btn-sm"><i class="fa fa-trash-o"
+							aria-hidden="true"></i></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<th:block th:insert="~{layout/shares :: head}"></th:block>
+
+<body>
+
+	<th:block th:insert="~{layout/nav :: nav}"></th:block>
+	
+	<div class="container">
+		<h1 class="text-center my-5">All User Page</h1>
+		<div class="row">
+			<div class="col-md-6">
+				<table class="table table-bordered mt-5">
+			<thead>
+				<tr>
+					<th scope="col">NO</th>
+					<th scope="col">ID</th>
+					<th scope="col">NAME</th>
+					<th scope="col">ACTION</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="role : ${roles}" th:if="${not #lists.contains(userRoles, role)}">
+					<td>1</td>
+					<td th:text="${role.id}">1</td>
+					<td th:text="${role.name}">Admin</td>
+					<td>
+						<a th:href="@{/admin/users/add/role/{uid}/{rid}(uid=${userId}, rid=${role.id})}" class="btn btn-sm btn-warning">Add</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+			</div>
+			<div class="col-md-6">
+				<table class="table table-bordered mt-5">
+			<thead>
+				<tr>
+					<th scope="col">NO</th>
+					<th scope="col">ID</th>
+					<th scope="col">NAME</th>
+					<th scope="col">ACTION</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="role : ${userRoles}">
+					<td>1</td>
+					<td th:text="${role.id}">1</td>
+					<td th:text="${role.name}">Admin</td>
+					<td>
+						<a th:href="@{/admin/users/remove/role/{uid}/{rid}(uid=${userId}, rid=${role.id})}" class="btn btn-sm btn-danger">Delete</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+			</div>
+		</div>
+		
+	</div>
+
+
+	<th:block th:insert="~{layout/shares :: foot}"></th:block>
+</body>
+
+</html>
